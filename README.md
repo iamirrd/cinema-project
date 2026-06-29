@@ -223,6 +223,16 @@ python-dotenv>=1.0
 - drf-spectacular
 
 ---
+## 📚 API Documentation
+
+After running the server, access the interactive API documentation:
+
+| **Documentation** | **URL** |
+|-------------------|---------|
+| **Swagger UI** (Interactive) | `http://127.0.0.1:8000/schema/swagger-ui/` |
+| **ReDoc** (Readable) | `http://127.0.0.1:8000/schema/redoc/` |
+| **OpenAPI Schema** (JSON) | `http://127.0.0.1:8000/schema/` |
+
 
 ## ⭐ Show Your Support
 
