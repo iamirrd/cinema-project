@@ -53,8 +53,6 @@ CINEMAPROJECT/
 │   ├── models.py
 │   ├── serializers.py
 │   └── api_views.py
-├── media/                  # Uploaded images
-├── static/                 # Static files
 ├── manage.py
 └── requirements.txt
 ```
@@ -65,7 +63,7 @@ CINEMAPROJECT/
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/yourusername/cinema-project.git
+git clone https://github.com/iamirrd/cinema-project.git
 cd cinema-project
 ```
 
@@ -154,7 +152,6 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIs...
 - `title`: Movie title
 - `description`: Movie description
 - `duration`: Duration in minutes
-- `poster`: Movie poster image
 - `release`: Release date
 
 ### ShowTime
