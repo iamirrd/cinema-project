@@ -1,240 +1,245 @@
-# 🎬 Cinema Reservation System
+# Cinema Reservation System
 
-A cinema ticket reservation system built with **Django** and **Django REST Framework** with **JWT** authentication.
-
----
-
-## 🚀 Features
-
-- ✅ Movie Management (Full CRUD)
-- ✅ Cinema Hall Management (Full CRUD)
-- ✅ Showtime Management (Full CRUD)
-- ✅ User Registration & Login with JWT
-- ✅ Ticket Reservation by users
-- ✅ View Available Seats for each showtime
-- ✅ Cancel Reservation before payment
-- ✅ Auto-generated API Documentation with Swagger
-- ✅ JWT Authentication System
-- ✅ Role-based Permissions (Admin / Regular User)
+A full-stack cinema ticket booking application. Users browse movies, pick a showtime, choose seats on an interactive grid, and hold a reservation for 5 minutes while they proceed to payment. Admins manage movies, halls, and showtimes through a built-in frontend panel.
 
 ---
 
-## 🛠️ Technologies
+## Tech Stack
 
-| Component | Technology |
-|-----------|------------|
-| Backend | Django 5.x |
-| API | Django REST Framework |
-| Authentication | JWT (Simple JWT) |
-| Database | SQLite (default) / PostgreSQL |
-| API Documentation | drf-spectacular (Swagger) |
-| Image Handling | Pillow |
-
----
-
-## 📁 Project Structure
-
-```
-CINEMAPROJECT/
-├── CINEMA/                 # Project settings
-│   ├── settings.py
-│   ├── urls.py
-│   └── wsgi.py
-├── movies/                 # Main app
-│   ├── models.py
-│   ├── serializers.py
-│   ├── api_views.py
-│   └── urls.py
-├── users/                  # Authentication app
-│   ├── serializers.py
-│   ├── api_views.py
-│   └── urls.py
-├── reservations/           # Reservation app
-│   ├── models.py
-│   ├── serializers.py
-│   └── api_views.py
-├── manage.py
-└── requirements.txt
-```
+| Layer | Technology |
+|---|---|
+| Backend | Django 6 + Django REST Framework |
+| Auth | JWT via SimpleJWT (8-hour access tokens) |
+| Database | SQLite (development) |
+| API Docs | drf-spectacular — Swagger + ReDoc |
+| Frontend | Next.js 14 (App Router) |
+| Styling | Tailwind CSS + shadcn/ui |
+| i18n | next-intl — English / Persian (RTL) |
 
 ---
 
-## 🔧 Installation
+## Features
 
-### 1. Clone the repository
+### Public
+- Movie listing — only movies with at least one active showtime are shown
+- Movie detail page — poster image, description, duration, release year
+- Bilingual UI — toggle between English and Persian (full RTL layout for Persian)
+
+### Registered Users
+- Browse showtimes for each movie (time, hall, price)
+- Interactive cinema seat grid — color-coded by status: available, selected (green), held (yellow), taken (red), mine (amber)
+- Select multiple seats at once and see the total price before confirming
+- 5-minute reservation hold with a live countdown timer (pulses red below 60 seconds)
+- Profile page — view active and past reservations
+
+### Admin Users
+- Full CRUD for Movies, Cinema Halls, and Showtimes via the frontend admin panel
+- Upload or replace a movie poster image directly from the admin form
+- Seats are auto-generated when a showtime is created — no manual seat management needed
+
+---
+
+## Local Setup
+
+### Prerequisites
+- Python 3.10+
+- Node.js 18+
+
+### 1. Clone and create a virtual environment
+
 ```bash
-git clone https://github.com/iamirrd/cinema-project.git
+git clone <repo-url>
 cd cinema-project
-```
 
-### 2. Create virtual environment
-```bash
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
-```
-
-### 3. Install dependencies
-```bash
+python3 -m venv venv
+source venv/bin/activate        # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-### 4. Configure environment variables
-Create a `.env` file:
+### 2. Run Django migrations and start the backend
+
+```bash
+python3 manage.py migrate
+python3 manage.py runserver 8100
+```
+
+> The frontend is configured to use port **8100**. Do not change this without also updating `frontend/.env.local`.
+
+Backend URLs:
+- API base: `http://localhost:8100/api/`
+- Swagger UI: `http://localhost:8100/schema/swagger-ui/`
+- ReDoc: `http://localhost:8100/schema/redoc/`
+
+### 3. Install frontend dependencies and start Next.js
+
+Open a second terminal:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+The frontend runs at `http://localhost:3000` (or the next available port such as 3007).
+
+### 4. Environment file
+
+`frontend/.env.local` is already present and configured:
+
 ```env
-SECRET_KEY=your-secret-key
-DEBUG=True
-DATABASE_URL=sqlite:///db.sqlite3
+NEXT_PUBLIC_API_URL=http://localhost:8100/api
+API_URL=http://localhost:8100/api
 ```
 
-### 5. Run migrations
-```bash
-python manage.py makemigrations
-python manage.py migrate
-```
-
-### 6. Create superuser
-```bash
-python manage.py createsuperuser
-```
-
-### 7. Run the server
-```bash
-python manage.py runserver
-```
-
----
-## 🧪 Testing with Postman
-
-### 1. Register a new user
-```http
-POST http://127.0.0.1:8000/api/users/register/
-{
-    "username": "amir",
-    "email": "amir@example.com",
-    "password": "123456",
-    "confirm_password": "123456"
-}
-```
-
-### 2. Login to get JWT tokens
-```http
-POST http://127.0.0.1:8000/api/users/login/
-{
-    "username": "amir",
-    "password": "123456"
-}
-```
-
-**Response:**
-```json
-{
-    "access": "eyJhbGciOiJIUzI1NiIs...",
-    "refresh": "eyJhbGciOiJIUzI1NiIs..."
-}
-```
-
-### 3. Access protected endpoints
-```http
-GET http://127.0.0.1:8000/api/movies/movies/
-Authorization: Bearer eyJhbGciOiJIUzI1NiIs...
-```
+No changes are needed for local development.
 
 ---
 
-## 🗄️ Database Models
+## Credentials
 
-### CinemaHall
-- `name`: Hall name
-- `rows`: Number of rows
-- `columns`: Seats per row
+### Admin account
 
-### Movie
-- `title`: Movie title
-- `description`: Movie description
-- `duration`: Duration in minutes
-- `release`: Release date
+| Field | Value |
+|---|---|
+| Username | `amir` |
+| Password | `cinema@Admin1` |
+| Role | Superuser — full access to admin panel and all API endpoints |
 
-### ShowTime
-- `movie`: ForeignKey to Movie
-- `hall`: ForeignKey to CinemaHall
-- `start_time`: Showtime
-- `price`: Ticket price
+### Test user account
 
-### Reservation
-- `user`: ForeignKey to User
-- `showtime`: ForeignKey to ShowTime
-- `seat_number`: Seat identifier (e.g., A12)
-- `status`: pending / paid / cancelled / expired
-- `created_at`: Reservation timestamp
-- `expires_at`: Expiration time (15 minutes)
+| Field | Value |
+|---|---|
+| Username | `amirmohamad` |
+| Password | `cinema@User1` |
+| Role | Regular user — can browse movies and reserve seats |
 
 ---
 
-## 🔐 Permissions
+## Admin Panel Guide
 
-| User Type | Permissions |
-|-----------|-------------|
-| **Anonymous** | Can view movies, showtimes, and halls |
-| **Authenticated** | Can create reservations, view own bookings |
-| **Admin** | Full CRUD access to all models |
+The admin panel lives inside the Next.js frontend — the Django admin (`/django-admin/`) is separate and not required for day-to-day management.
 
----
+### How to access
 
-## 📦 Requirements
+1. Go to `http://localhost:3000/en/auth/login` and log in with the **admin credentials** above.
+2. Navigate to `http://localhost:3000/en/admin`.
 
-```txt
-Django>=5.0
-djangorestframework>=3.14
-djangorestframework-simplejwt>=5.3
-drf-spectacular>=0.27
-Pillow>=10.0
-python-dotenv>=1.0
-```
+The admin panel has three sections accessible from the sub-navigation bar.
 
 ---
 
-## 🤝 Contributing
+### Movies (`/admin/movies`)
 
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
+**Add a movie**
+1. Fill in Title, Description, Duration (minutes), and optionally a Release Date.
+2. Click the dashed **poster image** area to pick a JPEG or PNG file — a preview appears immediately.
+3. Click **Save**. The movie will not appear on the public listing until it has at least one showtime.
 
----
+**Edit a movie**
+1. Click **Edit** on any movie row.
+2. The form pre-fills with existing data. The current poster is shown as a small preview.
+3. Choose a new image to replace the poster, or leave it unchanged.
+4. Click **Save**.
 
-
-## 👨‍💻 Author
-
-**Your Name**
-- GitHub: [@iamirrd](https://github.com/iamirrd)
-- Email: amirkakavand82@gmail.com
-
----
-
-## 🙏 Acknowledgments
-
-- Django Framework
-- Django REST Framework
-- Simple JWT
-- drf-spectacular
-
----
-## 📚 API Documentation
-
-After running the server, access the interactive API documentation:
-
-| **Documentation** | **URL** |
-|-------------------|---------|
-| **Swagger UI** (Interactive) | `http://127.0.0.1:8000/schema/swagger-ui/` |
-| **ReDoc** (Readable) | `http://127.0.0.1:8000/schema/redoc/` |
-| **OpenAPI Schema** (JSON) | `http://127.0.0.1:8000/schema/` |
-
-
-## ⭐ Show Your Support
-
-If you found this project helpful, please give it a ⭐ on GitHub!
+**Delete a movie**
+1. Click **Delete** and confirm in the browser dialog.
+2. Deleting a movie also removes all its showtimes and the seats generated for those showtimes.
 
 ---
 
-**Happy Coding! 🚀**
+### Cinema Halls (`/admin/halls`)
+
+**Add a hall**
+1. Enter a hall name, the number of rows, and the number of seats per row.
+2. Click **Save**. The total seat count (rows × columns) is calculated automatically.
+
+Seats are created automatically when a showtime is assigned to a hall — you do not manage seats directly.
+
+**Delete a hall**
+- Deleting a hall removes all showtimes linked to it and all their seats.
+
+---
+
+### Showtimes (`/admin/showtimes`)
+
+**Add a showtime**
+1. Select a movie from the dropdown.
+2. Select a hall from the dropdown.
+3. Enter the start time (HH:MM format) and the ticket price in Tomans.
+4. Click **Save**.
+
+Seat rows for the selected hall are auto-created in the background immediately after the showtime is saved. A movie becomes visible on the public listing as soon as it has at least one showtime.
+
+**Delete a showtime**
+- Deleting a showtime removes all its seats. Any active reservations on those seats are also removed.
+
+---
+
+### Admin access notes
+- Access is enforced server-side by Django. A regular user who navigates to `/admin` will see a clear "Access denied" message — the frontend does not rely on a client-side admin flag.
+- The admin panel link does not appear in the navbar for regular users.
+
+---
+
+## Seeded Data
+
+The following sample data comes pre-loaded in the database.
+
+### Cinema Halls
+
+| Name | Rows | Seats/Row | Total |
+|---|---|---|---|
+| VIP1 | 20 | 10 | 200 |
+| Esteghlal | 10 | 10 | 100 |
+| Hall 1 — Grand | 10 | 12 | 120 |
+| Hall 2 — Classic | 8 | 10 | 80 |
+| Hall 3 — VIP | 5 | 8 | 40 |
+
+### Movies
+
+| Movie | Showtimes | Poster |
+|---|---|---|
+| 50 kilo albalo | 5 | Yes |
+| Oppenheimer | 2 | Yes |
+| Dune: Part Two | 2 | Yes |
+| Interstellar | 2 | Yes |
+| The Dark Knight | 2 | Yes |
+| Inception | 1 | Yes |
+| Parasite | 1 | Yes |
+| The Shawshank Redemption | 1 | Yes |
+| Poor Things | 0 (not shown publicly) | Yes |
+
+---
+
+## API Reference
+
+All endpoints are prefixed with `/api/`. The full interactive docs are at `http://localhost:8100/schema/swagger-ui/`.
+
+| Method | Endpoint | Auth required |
+|---|---|---|
+| POST | `/api/users/login/` | No |
+| POST | `/api/users/register/` | No |
+| POST | `/api/users/logout/` | Yes |
+| GET | `/api/movies/movies/` | No |
+| GET | `/api/movies/movies/{id}/` | No |
+| POST/PATCH/DELETE | `/api/movies/movies/{id}/` | Admin only |
+| GET | `/api/movies/showtimes/` | Yes |
+| GET | `/api/movies/showtimes/{id}/` | Yes |
+| GET | `/api/reservations/showtimes/{id}/seats/` | Yes |
+| POST | `/api/reservations/showtimes/{id}/seats/{seat_id}/reserve/` | Yes |
+
+**Rate limits (development)**
+- Anonymous: 1,000 requests / day
+- Authenticated: 5,000 requests / day
+
+---
+
+## Architecture Notes
+
+**Client-side API proxy** — All browser-initiated API calls go through a Next.js catch-all route handler at `/api/proxy/[...path]`. The handler reads the `access_token` cookie server-side and adds the `Authorization` header before forwarding to Django. This avoids CORS issues without requiring `django-cors-headers`.
+
+**Seat generation** — A Django signal in `reservations/signals.py` fires after a `ShowTime` is saved and creates all seat objects automatically based on the hall's row/column dimensions.
+
+**Token lifetime** — The JWT access token is valid for 8 hours. The cookie storing it is also set to 8 hours, so users stay logged in for a full workday without needing to re-authenticate.
+
+**Poster images** — Stored under `media/posters/` in the project root. Django serves them at `/media/` in development mode. The serializer returns the full absolute URL so the frontend can display them directly with an `<img>` or Next.js `<Image>` tag.

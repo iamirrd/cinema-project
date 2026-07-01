@@ -1,0 +1,70 @@
+{
+  "nav": {
+    "home": "خانه",
+    "movies": "فیلم‌ها",
+    "profile": "پروفایل من",
+    "admin": "پنل مدیریت",
+    "login": "ورود",
+    "register": "ثبت‌نام",
+    "logout": "خروج"
+  },
+  "home": {
+    "hero_title": "تجربه‌ای متفاوت از سینما",
+    "hero_subtitle": "صندلی خود را برای جدیدترین فیلم‌ها رزرو کنید",
+    "browse_movies": "مشاهده فیلم‌ها"
+  },
+  "movies": {
+    "title": "در حال اکران",
+    "duration": "{minutes} دقیقه",
+    "view_showtimes": "مشاهده سانس‌ها",
+    "no_movies": "فیلمی موجود نیست"
+  },
+  "movie_detail": {
+    "showtimes": "سانس‌ها",
+    "price": "{price} تومان",
+    "select_seats": "انتخاب صندلی",
+    "login_to_book": "برای رزرو وارد شوید"
+  },
+  "seats": {
+    "title": "صندلی خود را انتخاب کنید",
+    "available": "خالی",
+    "reserved": "رزرو شده",
+    "held": "در انتظار",
+    "your_seat": "صندلی شما",
+    "confirm": "تأیید رزرو",
+    "timer_label": "زمان انقضای رزرو",
+    "expired": "زمان رزرو شما به پایان رسید",
+    "screen": "پرده نمایش"
+  },
+  "auth": {
+    "login_title": "خوش آمدید",
+    "register_title": "ایجاد حساب کاربری",
+    "username": "نام کاربری",
+    "password": "رمز عبور",
+    "login_btn": "ورود",
+    "register_btn": "ثبت‌نام",
+    "no_account": "حساب کاربری ندارید؟",
+    "has_account": "حساب کاربری دارید؟",
+    "error_invalid": "نام کاربری یا رمز عبور اشتباه است"
+  },
+  "profile": {
+    "title": "رزروهای من",
+    "no_reservations": "هنوز رزروی ندارید"
+  },
+  "admin": {
+    "title": "پنل مدیریت",
+    "movies": "فیلم‌ها",
+    "showtimes": "سانس‌ها",
+    "halls": "سالن‌های سینما",
+    "add": "افزودن جدید",
+    "edit": "ویرایش",
+    "delete": "حذف",
+    "save": "ذخیره"
+  },
+  "common": {
+    "loading": "در حال بارگذاری...",
+    "error": "مشکلی پیش آمد",
+    "back": "بازگشت",
+    "cancel": "لغو"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "nav": {
+    "home": "Home",
+    "movies": "Movies",
+    "profile": "My Profile",
+    "admin": "Admin",
+    "login": "Login",
+    "register": "Register",
+    "logout": "Logout"
+  },
+  "home": {
+    "hero_title": "Experience Cinema Like Never Before",
+    "hero_subtitle": "Book your seats for the latest movies",
+    "browse_movies": "Browse Movies"
+  },
+  "movies": {
+    "title": "Now Showing",
+    "duration": "{minutes} min",
+    "view_showtimes": "View Showtimes",
+    "no_movies": "No movies available"
+  },
+  "movie_detail": {
+    "showtimes": "Showtimes",
+    "price": "{price} Tomans",
+    "select_seats": "Select Seats",
+    "login_to_book": "Login to Book"
+  },
+  "seats": {
+    "title": "Select Your Seat",
+    "available": "Available",
+    "reserved": "Reserved",
+    "held": "Held",
+    "your_seat": "Your Seat",
+    "confirm": "Confirm Reservation",
+    "timer_label": "Reservation expires in",
+    "expired": "Your reservation has expired",
+    "screen": "SCREEN"
+  },
+  "auth": {
+    "login_title": "Welcome Back",
+    "register_title": "Create Account",
+    "username": "Username",
+    "password": "Password",
+    "login_btn": "Login",
+    "register_btn": "Register",
+    "no_account": "Don't have an account?",
+    "has_account": "Already have an account?",
+    "error_invalid": "Invalid username or password"
+  },
+  "profile": {
+    "title": "My Reservations",
+    "no_reservations": "No reservations yet"
+  },
+  "admin": {
+    "title": "Admin Panel",
+    "movies": "Movies",
+    "showtimes": "Showtimes",
+    "halls": "Cinema Halls",
+    "add": "Add New",
+    "edit": "Edit",
+    "delete": "Delete",
+    "save": "Save"
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "Something went wrong",
+    "back": "Back",
+    "cancel": "Cancel"
+  }
+}

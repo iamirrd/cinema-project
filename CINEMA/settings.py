@@ -25,7 +25,14 @@ SECRET_KEY = 'django-insecure-=+q!%4us!+jj-7ssbxl(!yf524h1!5(q&&mt-z_7ts&xqgm)og
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['localhost', '127.0.0.1']
+
+CSRF_TRUSTED_ORIGINS = [
+    'http://localhost:3000',
+    'http://localhost:3007',
+    'http://127.0.0.1:3000',
+    'http://127.0.0.1:3007',
+]
 
 
 # Application definition
@@ -123,6 +130,18 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
+
+DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+from datetime import timedelta
+
+SIMPLE_JWT = {
+    'ACCESS_TOKEN_LIFETIME':  timedelta(hours=8),
+    'REFRESH_TOKEN_LIFETIME': timedelta(days=7),
+}
+
 
 REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES' : [
@@ -133,8 +152,8 @@ REST_FRAMEWORK = {
         'rest_framework.throttling.UserRateThrottle',
     ],
     'DEFAULT_THROTTLE_RATES' : {
-        'anon': '5/day',
-        'user': '20/day',
+        'anon': '1000/day',
+        'user': '5000/day',
     },
     'DEFAULT_SCHEMA_CLASS' : 'drf_spectacular.openapi.AutoSchema',
     'SPECTACULAR_SETTINGS' : {

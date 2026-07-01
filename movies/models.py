@@ -19,7 +19,7 @@ class Movie(models.Model):
     title       = models.CharField(max_length=150 , verbose_name='عنوان فیلم')
     description = models.TextField(max_length=500 , verbose_name='توضیحات')
     duration    = models.PositiveIntegerField(default=10 , verbose_name='مدت زمان')
-    # poster      = models.ImageField(upload_to='posters' , verbose_name='پوستر')
+    poster      = models.ImageField(upload_to='posters/', verbose_name='پوستر', null=True, blank=True)
     release     = models.DateField(verbose_name='تاریخ انتشار' , blank=True , null=True)
     
     class Meta:
